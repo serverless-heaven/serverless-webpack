@@ -182,7 +182,7 @@ describe('npm', () => {
             expect(Utils.spawnProcess).toHaveBeenCalledTimes(1);
             expect(Utils.spawnProcess).toHaveBeenCalledWith(
               expect.stringMatching(/^npm/),
-              ['ls', '-prod', '-json', '-depth=10'],
+              ['ls', '--omit=dev', '-json', '-depth=10'],
               { cwd: 'myPath' }
             );
             expect(existsSyncStub).toHaveBeenCalledWith(`myPath${sep}package-lock.json`);
@@ -198,7 +198,7 @@ describe('npm', () => {
             expect(Utils.spawnProcess).toHaveBeenCalledTimes(1);
             expect(Utils.spawnProcess).toHaveBeenCalledWith(
               expect.stringMatching(/^npm/),
-              ['ls', '-prod', '-json', '-depth=1'],
+              ['ls', '--omit=dev', '-json', '-depth=1'],
               { cwd: 'myPath' }
             );
             expect(existsSyncStub).toHaveBeenCalledWith(`myPath${sep}package-lock.json`);
@@ -218,7 +218,7 @@ describe('npm', () => {
             expect(Utils.spawnProcess).toHaveBeenCalledTimes(1);
             expect(Utils.spawnProcess).toHaveBeenCalledWith(
               expect.stringMatching(/^npm/),
-              ['ls', '-prod', '-json', '-depth=1'],
+              ['ls', '--omit=dev', '-json', '-depth=1'],
               { cwd: 'myPath' }
             );
             expect(existsSyncStub).toHaveBeenCalledWith(`myPath${sep}package-lock.json`);
@@ -300,7 +300,7 @@ describe('npm', () => {
         expect(Utils.spawnProcess).toHaveBeenCalledTimes(1);
         expect(Utils.spawnProcess).toHaveBeenCalledWith(
           expect.stringMatching(/^npm/),
-          ['ls', '-prod', '-json', '-depth=1'],
+          ['ls', '--omit=dev', '-json', '-depth=1'],
           { cwd: 'myPath' }
         );
         return null;
@@ -317,7 +317,7 @@ describe('npm', () => {
           expect(Utils.spawnProcess).toHaveBeenCalledTimes(1),
           expect(Utils.spawnProcess).toHaveBeenCalledWith(
             expect.stringMatching(/^npm/),
-            ['ls', '-prod', '-json', '-depth=1'],
+            ['ls', '--omit=dev', '-json', '-depth=1'],
             { cwd: 'myPath' }
           )
         ])
@@ -358,7 +358,7 @@ describe('npm', () => {
           expect(Utils.spawnProcess).toHaveBeenCalledTimes(1),
           expect(Utils.spawnProcess).toHaveBeenCalledWith(
             expect.stringMatching(/^npm/),
-            ['ls', '-prod', '-json', '-depth=1'],
+            ['ls', '--omit=dev', '-json', '-depth=1'],
             { cwd: 'myPath' }
           )
         ])
@@ -407,7 +407,7 @@ describe('npm', () => {
           expect(Utils.spawnProcess).toHaveBeenCalledTimes(1),
           expect(Utils.spawnProcess).toHaveBeenCalledWith(
             expect.stringMatching(/^npm/),
-            ['ls', '-prod', '-json', '-depth=1'],
+            ['ls', '--omit=dev', '-json', '-depth=1'],
             { cwd: 'myPath' }
           )
         ])
