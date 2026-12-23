@@ -5990,7 +5990,7 @@ serialize-javascript@^6.0.2:
     randombytes "^2.1.0"
 
 "serverless-webpack@file:../..":
-  version "5.16.2"
+  version "5.16.3"
   dependencies:
     archiver "^8.0.0"
     find-yarn-workspace-root "^2.0.0"
