@@ -496,6 +496,7 @@ You can forcefully exclude detected external modules, e.g. if you have a module
 in your dependencies that is already installed at your provider's environment.
 
 Just add them to the `forceExclude` array property and they will not be packaged.
+Use `@scope/*` to exclude all packages in a scope, for example `@aws-sdk/*`.
 
 ```yaml
 # serverless.yml

@@ -788,6 +788,23 @@ describe('packExternalModules', () => {
         );
     });
 
+    it('should exclude all external modules in a forced scope', async () => {
+      mockSuccessfulPackaging();
+      module.configuration = new Configuration({
+        webpack: { includeModules: { forceExclude: ['@scoped/*'] } }
+      });
+
+      await module.packExternalModules();
+
+      expect(writeFileSyncStub).toHaveBeenCalledTimes(2);
+      for (const [, contents] of writeFileSyncStub.mock.calls) {
+        expect(JSON.parse(contents).dependencies).toEqual({
+          uuid: packageMock.dependencies.uuid,
+          bluebird: packageMock.dependencies.bluebird
+        });
+      }
+    });
+
     it('should exclude external modules when forced', () => {
       const expectedCompositePackageJSON = {
         name: 'test-service',
