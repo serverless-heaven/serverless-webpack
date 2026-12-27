@@ -780,9 +780,10 @@ it automatically recompiles your code if it detects a change in the used sources
 After a change it might take some seconds until the emulated endpoints are updated.
 
 If you have your sources located on a file system that does not offer events,
-e.g. a mounted volume in a Docker container, you can enable polling with the
-`--webpack-use-polling=<time in ms>` option. If you omit the value, it defaults
-to 3000 ms.
+e.g. a mounted volume in a Docker container, both `serverless offline` and
+`serverless offline start` accept `--webpack-use-polling` to poll every 3000 ms.
+To set a different interval, pass a positive integer in milliseconds, for
+example `serverless offline start --webpack-use-polling=5000`.
 
 If you don't want the plugin to build when using `serverless-offline`, select the `--skip-build` option.
 

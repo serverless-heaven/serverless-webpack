@@ -61,6 +61,22 @@ class ServerlessWebpack {
       prepareStepOfflineInvoke
     );
 
+    const offlineOptions = {
+      'webpack-no-watch': {
+        usage: 'Disable automatic watch mode from Serverless Webpack',
+        type: 'boolean'
+      },
+      'webpack-use-polling': {
+        usage: 'Poll for changes every <ms> milliseconds. Default: 3000',
+        // Serverless parses the arguments again after loading plugins. A string option requires a value.
+        type: options?.['webpack-use-polling'] === true ? 'boolean' : 'string'
+      },
+      'skip-build': {
+        usage: 'Skip Webpack compilation',
+        type: 'boolean'
+      }
+    };
+
     this.commands = {
       webpack: {
         usage: 'Bundle with Webpack',
@@ -114,28 +130,10 @@ class ServerlessWebpack {
         }
       },
       offline: {
-        options: {
-          'webpack-no-watch': {
-            usage: 'Disable automatic watch mode from Serverless Webpack',
-            type: 'boolean'
-          },
-          'skip-build': {
-            usage: 'Skip Webpack compilation',
-            type: 'boolean'
-          }
-        },
+        options: { ...offlineOptions },
         commands: {
           start: {
-            options: {
-              'webpack-no-watch': {
-                usage: 'Disable automatic watch mode from Serverless Webpack',
-                type: 'boolean'
-              },
-              'skip-build': {
-                usage: 'Skip Webpack compilation',
-                type: 'boolean'
-              }
-            }
+            options: { ...offlineOptions }
           }
         }
       }
