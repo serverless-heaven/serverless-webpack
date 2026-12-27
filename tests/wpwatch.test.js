@@ -134,12 +134,12 @@ describe('wpwatch', () => {
       );
   });
 
-  it('should set specific polling interval if given with switch', () => {
+  it.each([5000, '5000'])('should use the polling interval %p given with the switch', interval => {
     const wpwatch = module.wpwatch.bind(module);
     webpackMock.compilerMock.watch.mockReset();
     webpackMock.compilerMock.watch.mockImplementation((_options, cb) => cb());
     spawnStub.mockResolvedValue();
-    _.set(module.options, 'webpack-use-polling', 5000);
+    _.set(module.options, 'webpack-use-polling', interval);
 
     return expect(wpwatch())
       .resolves.toBeUndefined()

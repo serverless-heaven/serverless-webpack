@@ -104,6 +104,16 @@ describe('ServerlessWebpack', () => {
     }
   );
 
+  it.each([
+    [true, 'boolean'],
+    ['5000', 'string']
+  ])('should accept --webpack-use-polling=%p on both offline commands', (value, type) => {
+    const plugin = new ServerlessWebpack(serverless, { 'webpack-use-polling': value });
+    const { offline } = plugin.commands;
+    expect(offline.options['webpack-use-polling']).toMatchObject({ type });
+    expect(offline.commands.start.options['webpack-use-polling']).toMatchObject({ type });
+  });
+
   describe('hooks', () => {
     const functionName = 'myFunction';
     const rawOptions = {
